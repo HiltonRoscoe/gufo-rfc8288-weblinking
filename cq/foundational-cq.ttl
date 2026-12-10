@@ -1,0 +1,163 @@
+@prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/linking#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 8288 Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, IRI, URI, and the BCP 47 grammar. A sample link is a relator. An extension relation type is a URI. A context IRI is an IRI. The grammar individual is a formal language. A hreflang value is a language tag. A registered relation type is disjoint from a URI. An extension relation type outside the URI repertoire is inconsistent. A link typed as an object is inconsistent. A link with two relation types is inconsistent."@en .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/linking#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/linking#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-imports-iri> a cq:Question ;
+    cq:id "imports-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/linking#> owl:imports <https://hiltonroscoe.com/ns/gufo/iri#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-imports-uri> a cq:Question ;
+    cq:id "imports-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/linking#> owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-imports-bcp47-grammar> a cq:Question ;
+    cq:id "imports-bcp47-grammar" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/linking#> owl:imports <https://hiltonroscoe.com/ns/gufo/bcp47#grammar> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-link-is-relator> a cq:Question ;
+    cq:id "link-is-relator" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX linking: <https://hiltonroscoe.com/ns/gufo/linking#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { linking:sampleLink a gufo:Relator }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-extension-type-is-uri> a cq:Question ;
+    cq:id "extension-type-is-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX linking: <https://hiltonroscoe.com/ns/gufo/linking#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK { linking:sampleExtension a uri:URI }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-context-iri-is-iri> a cq:Question ;
+    cq:id "context-iri-is-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX linking: <https://hiltonroscoe.com/ns/gufo/linking#>
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        ASK { linking:sampleContextIri a iri:IRI }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-grammar-is-formal-language> a cq:Question ;
+    cq:id "grammar-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX linking: <https://hiltonroscoe.com/ns/gufo/linking#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { linking:linkHeaderGrammar a markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-hreflang-value-is-language-tag> a cq:Question ;
+    cq:id "hreflang-value-is-language-tag" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX linking: <https://hiltonroscoe.com/ns/gufo/linking#>
+        PREFIX bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#>
+        ASK { linking:sampleLanguageTag a bcp47:LanguageTag }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-registered-disjoint-from-uri> a cq:Question ;
+    cq:id "registered-disjoint-from-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left linking:RegisteredRelationType ;
+    cq:right uri:URI .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-extension-beyond-ascii> a cq:Question ;
+    cq:id "extension-beyond-ascii-is-inconsistent" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+        @prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+        linking:badExtension a linking:ExtensionRelationType , iri:IriBeyondUsAscii .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-link-is-not-an-object> a cq:Question ;
+    cq:id "link-is-not-an-object" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        linking:objectProbe a linking:Link , gufo:Object .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/linking#cq-two-relation-types> a cq:Question ;
+    cq:id "two-relation-types-are-inconsistent" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        linking:hasRelationType a owl:ObjectProperty .
+        linking:probeRelA a linking:RegisteredRelationType .
+        linking:probeRelB a linking:RegisteredRelationType .
+        linking:probeRelA owl:differentFrom linking:probeRelB .
+        linking:twoTypeProbe a linking:Link ;
+            linking:hasRelationType linking:probeRelA , linking:probeRelB .
+        """ .

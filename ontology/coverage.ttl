@@ -1,0 +1,179 @@
+@prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/linking#coverage> a owl:Ontology ;
+    dc:title "gUFO-RFC 8288 clause coverage"@en ;
+    rdfs:comment "One registry entry per Phase 1 leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+linking:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:rfc8288 .
+
+linking:Coverage-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The uppercase requirement words are the BCP 14 convention of RFC 2119 (March 1997) and RFC 8174 (May 2017). This ontology does not axiomatize that convention as a class. The ABNF rules this section includes from RFC 7230, RFC 3986, RFC 6838, the Media Queries recommendation of 19 June 2012, and RFC 5646 stay with those documents. A language-tag value is bcp47:LanguageTag. The character repertoire of the included rules is not a class of this model."@en .
+
+linking:Coverage-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Conformance and error handling are the rules RFC 7230 (June 2014) section 2.5 states. No ontology models that edition of HTTP. This document adds no separate predicate, and this module does not restate those message rules as classes."@en .
+
+linking:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:Link .
+
+linking:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:LinkRelationType .
+
+linking:Coverage-2-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:RegisteredRelationType .
+
+linking:Coverage-2-1-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:RelationRegistration .
+
+linking:Coverage-2-1-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:RelationRegistration .
+
+linking:Coverage-2-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:ExtensionRelationType .
+
+linking:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:TargetAttribute .
+
+linking:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:LinkHeaderSyntax .
+
+linking:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:hasTargetIri .
+
+linking:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:hasContextIri .
+
+linking:Coverage-3-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.3" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:hasRelationType .
+
+linking:Coverage-3-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:hasTargetAttribute .
+
+linking:Coverage-3-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:HreflangAttribute .
+
+linking:Coverage-3-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:ExtensionTargetAttribute .
+
+linking:Coverage-3-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.5" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:sampleLink .
+
+linking:Coverage-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:linkHeaderGrammar .
+
+linking:Coverage-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:RelationRegistration .
+
+linking:Coverage-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section states that IANA removed the Link Relation Application Data registry because it was unused. It introduces no link, relation type, attribute, or serialisation construct."@en .
+
+linking:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section warns that a Link header field is not integrity-protected and points at TLS (RFC 2818), IRI security (RFC 3987 section 8), URI security (RFC 3986 section 7), and HTTP header security (RFC 7230 section 9). Those warnings name no new constraint on the link relator. OWL 2 DL cannot state an attack or a transport binding."@en .
+
+linking:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A serialisation that cannot carry an IRI converts it to a URI by the mapping RFC 3987 section 3.1 defines. The IRI ontology records that mapping as a character correspondence. Relation types used for comparison are absolute URIs, modeled here as linking:ExtensionRelationType, a subclass of uri:URI. The conversion itself is a character mapping OWL 2 DL cannot state."@en .
+
+linking:Coverage-7-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:rfc2119 .
+
+linking:Coverage-7-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "7.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:rfc5988 .
+
+linking:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix introduces notes on HTML and Atom serialisations. It states no requirement of the link model. The HTML note is the citation linking:html5, and the Atom note is the citation linking:rfc4287."@en .
+
+linking:Coverage-A-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:html5 .
+
+linking:Coverage-A-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "A.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:rfc4287 .
+
+linking:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B says its algorithms are non-normative and advisory, and that the body of the specification wins on disagreement. Each algorithm walks a character sequence. OWL 2 DL cannot state that walk."@en .
+
+linking:Coverage-B-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The algorithm walks each field of a header set and hands the field value to the field-value parser. It is a character-level walk. OWL 2 DL cannot state that walk."@en .
+
+linking:Coverage-B-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The algorithm splits a field value on commas, strips whitespace, and reads link parameters. It is a character-level walk. OWL 2 DL cannot state that walk."@en .
+
+linking:Coverage-B-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The algorithm splits a parameter list on semicolons and reads each name and value. It is a character-level walk. OWL 2 DL cannot state that walk."@en .
+
+linking:Coverage-B-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "B.4" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The algorithm reads a quoted string and its escape sequences. It is a character-level walk. OWL 2 DL cannot state that walk."@en .
+
+linking:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ;
+    cov:status "encoded" ;
+    cov:addressedBy linking:rfc5988 .

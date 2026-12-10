@@ -1,0 +1,179 @@
+@prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/linking#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 8288 clause manifest"@en ;
+    rdfs:comment "Phase 1 leaves. Numbers and headings. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Section 4 and section 7 are headings with no leaf of their own."@en .
+
+linking:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+
+linking:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "Notational Conventions"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.1 Notational Conventions"@en .
+
+linking:Clause-1-2 a cov:Clause ;
+    cov:clauseNumber "1.2" ; cov:clauseTitle "Conformance and Error Handling"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.2 Conformance and Error Handling"@en .
+
+linking:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ; cov:clauseTitle "Links"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2 Links"@en .
+
+linking:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ; cov:clauseTitle "Link Relation Types"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1 Link Relation Types"@en .
+
+linking:Clause-2-1-1 a cov:Clause ;
+    cov:clauseNumber "2.1.1" ; cov:clauseTitle "Registered Relation Types"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1.1 Registered Relation Types"@en .
+
+linking:Clause-2-1-1-1 a cov:Clause ;
+    cov:clauseNumber "2.1.1.1" ; cov:clauseTitle "Registering Link Relation Types"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1.1.1 Registering Link Relation Types"@en .
+
+linking:Clause-2-1-1-2 a cov:Clause ;
+    cov:clauseNumber "2.1.1.2" ; cov:clauseTitle "Registration Request Processing"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1.1.2 Registration Request Processing"@en .
+
+linking:Clause-2-1-2 a cov:Clause ;
+    cov:clauseNumber "2.1.2" ; cov:clauseTitle "Extension Relation Types"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1.2 Extension Relation Types"@en .
+
+linking:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ; cov:clauseTitle "Target Attributes"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.2 Target Attributes"@en .
+
+linking:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "Link Serialisation in HTTP Headers"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3 Link Serialisation in HTTP Headers"@en .
+
+linking:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ; cov:clauseTitle "Link Target"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.1 Link Target"@en .
+
+linking:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ; cov:clauseTitle "Link Context"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2 Link Context"@en .
+
+linking:Clause-3-3 a cov:Clause ;
+    cov:clauseNumber "3.3" ; cov:clauseTitle "Relation Type"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.3 Relation Type"@en .
+
+linking:Clause-3-4 a cov:Clause ;
+    cov:clauseNumber "3.4" ; cov:clauseTitle "Target Attributes"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.4 Target Attributes"@en .
+
+linking:Clause-3-4-1 a cov:Clause ;
+    cov:clauseNumber "3.4.1" ; cov:clauseTitle "Serialisation-Defined Attributes"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.4.1 Serialisation-Defined Attributes"@en .
+
+linking:Clause-3-4-2 a cov:Clause ;
+    cov:clauseNumber "3.4.2" ; cov:clauseTitle "Extension Attributes"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.4.2 Extension Attributes"@en .
+
+linking:Clause-3-5 a cov:Clause ;
+    cov:clauseNumber "3.5" ; cov:clauseTitle "Link Header Field Examples"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.5 Link Header Field Examples"@en .
+
+linking:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ; cov:clauseTitle "Link HTTP Header Field Registration"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "4.1 Link HTTP Header Field Registration"@en .
+
+linking:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ; cov:clauseTitle "Link Relation Type Registry"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "4.2 Link Relation Type Registry"@en .
+
+linking:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ; cov:clauseTitle "Link Relation Application Data Registry"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "4.3 Link Relation Application Data Registry"@en .
+
+linking:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Security Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "5 Security Considerations"@en .
+
+linking:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ; cov:clauseTitle "Internationalisation Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "6 Internationalisation Considerations"@en .
+
+linking:Clause-7-1 a cov:Clause ;
+    cov:clauseNumber "7.1" ; cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "7.1 Normative References"@en .
+
+linking:Clause-7-2 a cov:Clause ;
+    cov:clauseNumber "7.2" ; cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "7.2 Informative References"@en .
+
+linking:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ; cov:clauseTitle "Notes on Other Link Serialisations"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "A Notes on Other Link Serialisations"@en .
+
+linking:Clause-A-1 a cov:Clause ;
+    cov:clauseNumber "A.1" ; cov:clauseTitle "Link Serialisation in HTML"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "A.1 Link Serialisation in HTML"@en .
+
+linking:Clause-A-2 a cov:Clause ;
+    cov:clauseNumber "A.2" ; cov:clauseTitle "Link Serialisation in Atom"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "A.2 Link Serialisation in Atom"@en .
+
+linking:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ; cov:clauseTitle "Algorithms for Parsing Link Header Fields"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "B Algorithms for Parsing Link Header Fields"@en .
+
+linking:Clause-B-1 a cov:Clause ;
+    cov:clauseNumber "B.1" ; cov:clauseTitle "Parsing a Header Set for Links"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "B.1 Parsing a Header Set for Links"@en .
+
+linking:Clause-B-2 a cov:Clause ;
+    cov:clauseNumber "B.2" ; cov:clauseTitle "Parsing a Link Field Value"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "B.2 Parsing a Link Field Value"@en .
+
+linking:Clause-B-3 a cov:Clause ;
+    cov:clauseNumber "B.3" ; cov:clauseTitle "Parsing Parameters"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "B.3 Parsing Parameters"@en .
+
+linking:Clause-B-4 a cov:Clause ;
+    cov:clauseNumber "B.4" ; cov:clauseTitle "Parsing a Quoted String"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "B.4 Parsing a Quoted String"@en .
+
+linking:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ; cov:clauseTitle "Changes from RFC 5988"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "C Changes from RFC 5988"@en .

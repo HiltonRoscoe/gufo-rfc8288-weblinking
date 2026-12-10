@@ -1,0 +1,11 @@
+# Upstreams for the generated repository.
+# gufo-coverage and gufo-harness are Maven-installed by CI; every other ref is
+# bridged as a sibling checkout. Each ref is that repository's default branch.
+# The gate fetches the branch and checks out its tip. A full SHA is an explicit
+# freeze, and that line says why.
+gufo-coverage=main
+gufo-harness=main
+gufo-markup=main
+gufo-rfc3986-uri=main
+gufo-rfc3987-iri=main
+gufo-bcp47-langtags=main

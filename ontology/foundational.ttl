@@ -1,0 +1,381 @@
+@prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/linking#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/iri#> ,
+                <https://hiltonroscoe.com/ns/gufo/uri#> ,
+                <https://hiltonroscoe.com/ns/gufo/bcp47#grammar> ;
+    dc:title "gUFO-RFC 8288 spine"@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:comment """
+        Phase 1 spine for RFC 8288, Web Linking, October 2017.
+        The spine imports http://purl.org/nemo/gufo# and
+        https://hiltonroscoe.com/ns/gufo/markup#. Those two imports are not
+        reference-table rows. Publication, formal language, constraint,
+        violation, amends, and alignsWith stay in the markup ontology.
+        This module also imports the IRI, URI, and language-tag ontologies
+        named in the rows below. It does not import
+        https://hiltonroscoe.com/ns/gufo/citation#. Cited editions match the
+        modeled editions of the imports, so there is no citation-record module.
+
+        Reference rows, before the axioms:
+
+        RFC 3986, January 2005, is the URI edition https://hiltonroscoe.com/ns/gufo/uri#
+        models. An extension relation type is an absolute URI. T5. Same construct.
+        linking:ExtensionRelationType is a subclass of uri:URI. This module does
+        not declare a second URI class. No owner axiom of uri:URI is false of an
+        extension relation type.
+
+        RFC 3987, January 2005, is the IRI edition https://hiltonroscoe.com/ns/gufo/iri#
+        models. A link context and a link target are IRIs. Only in the common
+        case is the context also a URI. T5. Same construct. This module imports
+        that ontology and uses iri:IRI for the context and target identifiers.
+        It does not subclass uri:URI for those identifiers, because the URI
+        repertoire is false of an IRI outside that repertoire. It does not
+        declare a second IRI class.
+
+        RFC 5646, September 2009, is the language-tag edition
+        https://hiltonroscoe.com/ns/gufo/bcp47#grammar models, together with
+        RFC 4647, September 2006. The hreflang value is a language tag. T5.
+        Same construct. linking:hasLanguageTag ranges over bcp47:LanguageTag.
+        The attribute that spells the tag is not that class. This module does
+        not declare a second language-tag class.
+
+        RFC 5234, January 2008, is the ABNF edition the ABNF ontology models.
+        That ontology says later specifications cite it and do not re-axiomatize
+        its rules. The Link header grammar is this specification's formal
+        language, written in ABNF. It is not the ABNF language. T4. Citation.
+        This module does not import https://hiltonroscoe.com/ns/gufo/abnf#.
+
+        RFC 2119 (March 1997) and RFC 8174 (May 2017) are BCP 14. RFC 3864
+        (September 2004) is BCP 90. RFC 6838 (January 2013) is BCP 13.
+        RFC 7230 and RFC 7231 (June 2014), RFC 8126 (June 2017), and RFC 8187
+        (September 2017) have no ontology of that edition to import. The CSS
+        Media Queries recommendation of 19 June 2012 has none either.
+        T4. Citation. This module does not declare media-type, media-query,
+        token, or HTTP classes.
+
+        HTML5, W3C Recommendation, 28 October 2014, is the edition
+        https://hiltonroscoe.com/ns/gufo/html# models. Appendix A is informative
+        and maps one serialisation onto this model. A web link is the
+        connection, not an HTML element. T4. Citation. This module does not
+        import that ontology and does not use markup:alignsWith.
+
+        RFC 4287 (December 2005), RFC 5988 (October 2010), RFC 2046, RFC 2818,
+        and RFC 6265 are informative citations. RFC 5988 is the obsoleted
+        predecessor. It is not a second link class, and markup:amends is only
+        for a corrigendum or an erratum of the same publication. T4. Citation.
+
+        No named shared model (grove, xdm, xpath-functions, serialization) is
+        incorporated. This module does not import those IRIs.
+
+        linking:LinkHeaderSyntax narrows markup:FormalLanguage. No owner axiom
+        is false of this class: a formal language is a rule-set, and this
+        grammar is that rule-set. Character-level recognition of token and
+        quoted-string forms stays in the comment. The grammar class is the
+        encoding.
+
+        A model link has one context IRI and one target IRI. A header field
+        that yields no context does not form a link. Several relation tokens
+        establish several links. The rel parameter is present once.
+
+        linking:specQuote is declared for local fidelity checks and stays
+        unused. Clause numbers use cov:clauseNumber, declared below.
+        Definitions are original wording. The ontology license is CC BY 4.0.
+    """@en .
+
+linking:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+dct:license a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The link and the two resources it connects.
+# ---------------------------------------------------------------------------
+
+# Particular: relator. Stereotype: gufo:Kind.
+linking:Link a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Relator ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:contextResource ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:WebResource ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:targetResource ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:WebResource ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasContextIri ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass iri:IRI ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasTargetIri ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass iri:IRI ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasRelationType ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:LinkRelationType ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasTargetAttribute ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:MediaAttribute ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasTargetAttribute ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:TitleAttribute ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasTargetAttribute ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:TitleStarAttribute ] ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:hasTargetAttribute ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass linking:TypeAttribute ] ;
+    owl:disjointWith gufo:Object , iri:IRI , linking:WebResource ,
+        linking:LinkRelationType , linking:TargetAttribute ,
+        linking:RevParameter , linking:LinkHeaderSyntax ;
+    rdfs:label "link"@en ;
+    skos:definition "A typed connection between a context resource and a target resource, with one relation type and any number of target attributes."@en ;
+    rdfs:comment "Particular: relator. Stereotype: gufo:Kind. The link mediates its context resource and its target resource. A header field that yields no context does not form a link. Several relation tokens are several links. At most one media, title, title-star, or type attribute attaches to one link. hreflang may repeat. Case folding and quoted-string parsing are character-level and are not datatype facets."@en ;
+    cov:clauseNumber "2" , "3" .
+
+# Particular: object. Stereotype: gufo:Kind.
+linking:WebResource a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith linking:Link , linking:LinkRelationType , iri:IRI ;
+    rdfs:label "web resource"@en ;
+    skos:definition "A resource on the Web that a link connects. The resource is the object an IRI identifies."@en ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex is the finer object class. The resource is not the IRI and not the link."@en ;
+    cov:clauseNumber "2" .
+
+linking:contextResource a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:domain linking:Link ;
+    rdfs:range linking:WebResource ;
+    rdfs:label "context resource"@en ;
+    rdfs:comment "The resource in which the link is asserted. One link has one context resource."@en ;
+    cov:clauseNumber "2" , "3.2" .
+
+linking:targetResource a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:mediates ;
+    rdfs:domain linking:Link ;
+    rdfs:range linking:WebResource ;
+    rdfs:label "target resource"@en ;
+    rdfs:comment "The resource the link refers to. One link has one target resource."@en ;
+    cov:clauseNumber "2" , "3.1" .
+
+linking:identifiedBy a owl:ObjectProperty ;
+    rdfs:domain linking:WebResource ;
+    rdfs:range iri:IRI ;
+    rdfs:label "identified by"@en ;
+    rdfs:comment "An IRI that identifies the web resource. The IRI is not the resource."@en ;
+    cov:clauseNumber "2" .
+
+linking:hasContextIri a owl:ObjectProperty ;
+    rdfs:domain linking:Link ;
+    rdfs:range iri:IRI ;
+    rdfs:label "context IRI"@en ;
+    rdfs:comment "The IRI of the link context. A relative anchor is resolved before the link is formed. A link application that has not applied the anchor does not carry this link. The resolution steps are the procedure RFC 3986 section 5 defines and are not restated here."@en ;
+    cov:clauseNumber "3.2" .
+
+linking:hasTargetIri a owl:ObjectProperty ;
+    rdfs:domain linking:Link ;
+    rdfs:range iri:IRI ;
+    rdfs:label "target IRI"@en ;
+    rdfs:comment "The IRI of the link target. A relative reference is resolved before the link is formed. The resolution steps are the procedure RFC 3986 section 5 defines and are not restated here."@en ;
+    cov:clauseNumber "3.1" .
+
+# ---------------------------------------------------------------------------
+# Relation types. Registered names are tokens. Extension names are absolute URIs.
+# ---------------------------------------------------------------------------
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+linking:LinkRelationType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith linking:Link , linking:WebResource , linking:TargetAttribute ,
+        linking:LinkHeaderSyntax ;
+    rdfs:label "link relation type"@en ;
+    skos:definition "The type of a link. It names the relationship between the context and the target and does not take its meaning from some other relation type on the same context."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. One link has one relation type. The type is not the link and not a target attribute."@en ;
+    cov:clauseNumber "2.1" .
+
+linking:hasRelationType a owl:ObjectProperty ;
+    rdfs:domain linking:Link ;
+    rdfs:range linking:LinkRelationType ;
+    rdfs:label "relation type"@en ;
+    rdfs:comment "The one relation type of the link. The rel parameter is present and is not repeated. A repeated token is a different link, not a second type of this link."@en ;
+    cov:clauseNumber "3.3" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+linking:RegisteredRelationType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf linking:LinkRelationType , gufo:AbstractIndividual ;
+    owl:disjointWith uri:URI , linking:ExtensionRelationType ;
+    rdfs:label "registered relation type"@en ;
+    skos:definition "A link relation type whose name is a registered token. Comparison is character by character and ignores case. The type does not constrain the media type of the context or of the target representation."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The token grammar is reg-rel-type. Prefixing the token with a base URI is a different string and is not this type. Case folding is character-level and is not a datatype facet. The type does not constrain media types."@en ;
+    cov:clauseNumber "2.1.1" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# Narrowing of uri:URI. No owner axiom is false of this class.
+linking:ExtensionRelationType a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf linking:LinkRelationType , uri:URI , gufo:AbstractIndividual ;
+    owl:disjointWith linking:RegisteredRelationType , iri:IriBeyondUsAscii ;
+    rdfs:label "extension relation type"@en ;
+    skos:definition "A link relation type whose name is an absolute URI."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This class narrows uri:URI. An extension relation type is an absolute URI and therefore an IRI inside the URI repertoire. It is not a registered token and not an IRI outside that repertoire. Comparison is character by character and ignores case. That comparison is not a datatype facet. Clients are not required to dereference the URI."@en ;
+    cov:clauseNumber "2.1.2" , "3.3" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+linking:RelationRegistration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ,
+        [ a owl:Restriction ;
+          owl:onProperty linking:referencesSpecification ;
+          owl:minQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass markup:NormativePublication ] ;
+    rdfs:label "relation registration"@en ;
+    skos:definition "A registry entry for a link relation type. The entry cites a freely available, stable specification of the relationship between the context and the target."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The same entry is what expert review under the Specification Required policy accepts. The entry references a normative publication. It does not add a second relation-type class."@en ;
+    cov:clauseNumber "2.1.1.1" , "2.1.1.2" , "4.2" .
+
+linking:referencesSpecification a owl:ObjectProperty ;
+    rdfs:range markup:NormativePublication ;
+    rdfs:label "references specification"@en ;
+    rdfs:comment "The specification a registration cites. The publication is freely available and stable. This property does not restate the expert-review procedure."@en ;
+    cov:clauseNumber "2.1.1.1" .
+
+# ---------------------------------------------------------------------------
+# Target attributes. Intrinsic modes of the link, not qualities.
+# ---------------------------------------------------------------------------
+
+# Particular: intrinsic mode. Stereotype: gufo:Kind.
+linking:TargetAttribute a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    owl:disjointWith linking:Link , linking:LinkRelationType , linking:RevParameter ;
+    rdfs:label "target attribute"@en ;
+    skos:definition "A key and value that describes a link or its target."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The attribute inheres in the link. It is not a quality and it carries no quality value. Names are compared without regard to case. That comparison is character-level. Serialisations coordinate names so that one name does not take two meanings."@en ;
+    cov:clauseNumber "2.2" , "3.4" .
+
+linking:hasTargetAttribute a owl:ObjectProperty ;
+    rdfs:domain linking:Link ;
+    rdfs:range linking:TargetAttribute ;
+    rdfs:label "target attribute"@en ;
+    rdfs:comment "A target attribute of the link. hreflang may repeat. media, title, title-star, and type occur at most once."@en ;
+    cov:clauseNumber "3.4" .
+
+# Particular: intrinsic mode. Stereotype: gufo:SubKind.
+linking:HreflangAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf linking:TargetAttribute ;
+    rdfs:label "hreflang attribute"@en ;
+    skos:definition "A target attribute that names a language of the target. The value is a language tag."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. The attribute is not the language tag. The tag is bcp47:LanguageTag. hreflang may occur more than once on one link."@en ;
+    cov:clauseNumber "3.4.1" .
+
+linking:hasLanguageTag a owl:ObjectProperty ;
+    rdfs:domain linking:HreflangAttribute ;
+    rdfs:range bcp47:LanguageTag ;
+    rdfs:label "language tag"@en ;
+    rdfs:comment "The language tag that is the value of hreflang. The attribute that spells the tag is not this value."@en ;
+    cov:clauseNumber "3.4.1" .
+
+# Particular: intrinsic mode. Stereotype: gufo:SubKind.
+linking:MediaAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf linking:TargetAttribute ;
+    rdfs:label "media attribute"@en ;
+    skos:definition "A target attribute that hints at a media type or media query for the target."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. At most one media attribute attaches to a link. A value that contains a semicolon or a comma is quoted in the header. That quoting is character-level. This class is not a media type and not a media query."@en ;
+    cov:clauseNumber "3.4.1" .
+
+# Particular: intrinsic mode. Stereotype: gufo:SubKind.
+linking:TitleAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf linking:TargetAttribute ;
+    rdfs:label "title attribute"@en ;
+    skos:definition "A target attribute that gives a human-readable label for the target."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. At most one title attribute attaches to a link. When a title-star attribute is also present, applications use the title-star value. That preference is application behaviour and is not a cardinality."@en ;
+    cov:clauseNumber "3.4.1" .
+
+# Particular: intrinsic mode. Stereotype: gufo:SubKind.
+linking:TitleStarAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf linking:TargetAttribute ;
+    rdfs:label "title-star attribute"@en ;
+    skos:definition "A target attribute that gives the human-readable label in the extended parameter encoding."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. At most one title-star attribute attaches to a link. The encoding is the one RFC 8187 defines. Character decoding is not a datatype facet. This class is not a second title."@en ;
+    cov:clauseNumber "3.4.1" .
+
+# Particular: intrinsic mode. Stereotype: gufo:SubKind.
+linking:TypeAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf linking:TargetAttribute ;
+    rdfs:label "type attribute"@en ;
+    skos:definition "A target attribute that hints at the media type of a representation of the target."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. At most one type attribute attaches to a link. The hint is a string. This class is not a media type."@en ;
+    cov:clauseNumber "3.4.1" .
+
+# Particular: intrinsic mode. Stereotype: gufo:SubKind.
+linking:ExtensionTargetAttribute a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf linking:TargetAttribute ;
+    rdfs:label "extension target attribute"@en ;
+    skos:definition "A target attribute whose name is not one of hreflang, media, title, title-star, or type."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:SubKind. An extension attribute may use the extended parameter encoding. A starred name and its unstarred pair are the same attribute for an application. That pairing is character-level and is not a second class."@en ;
+    cov:clauseNumber "3.4.2" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( linking:HreflangAttribute linking:MediaAttribute linking:TitleAttribute
+        linking:TitleStarAttribute linking:TypeAttribute linking:ExtensionTargetAttribute ) .
+
+linking:hintLiteral a owl:DatatypeProperty ;
+    rdfs:domain linking:TargetAttribute ;
+    rdfs:range xsd:string ;
+    rdfs:label "hint literal"@en ;
+    rdfs:comment "The string carried by a target attribute when the value is not a language tag. It is not a quality value."@en ;
+    cov:clauseNumber "3.4.1" .
+
+# Particular: intrinsic mode. Stereotype: gufo:Kind.
+linking:RevParameter a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    owl:disjointWith linking:TargetAttribute , linking:LinkRelationType , linking:Link ;
+    rdfs:label "rev parameter"@en ;
+    skos:definition "A deprecated parameter that names a relation in the reverse direction. It does not set the link's relation type."@en ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The parameter is not a target attribute and not a relation type. Assigning a relation type uses rel."@en ;
+    cov:clauseNumber "3.3" .
+
+linking:hasRevParameter a owl:ObjectProperty ;
+    rdfs:domain linking:Link ;
+    rdfs:range linking:RevParameter ;
+    rdfs:label "rev parameter"@en ;
+    rdfs:comment "A deprecated reverse-relation parameter on the link. It does not replace hasRelationType."@en ;
+    cov:clauseNumber "3.3" .
+
+# ---------------------------------------------------------------------------
+# The Link header field is this specification's formal language.
+# ---------------------------------------------------------------------------
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# Narrowing of markup:FormalLanguage. No owner axiom is false of this class.
+linking:LinkHeaderSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage , gufo:AbstractIndividual ;
+    owl:disjointWith linking:Link , linking:LinkRelationType , uri:URI ;
+    rdfs:label "Link header syntax"@en ;
+    skos:definition "The formal language of a Link header field value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This class narrows markup:FormalLanguage. The rule-set is written in ABNF and is not the ABNF language. Recipients accept both the token form and the quoted-string form of a parameter. That acceptance is a character-level parse and is not a second grammar class."@en ;
+    cov:clauseNumber "3" , "4.1" .
