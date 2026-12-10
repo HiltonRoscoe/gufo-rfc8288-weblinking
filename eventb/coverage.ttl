@@ -1,0 +1,568 @@
+@prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Sentences of RFC 8288 considered for Event-B.
+# Not part of the reasoned ontology. This document imports the coverage
+# vocabulary and does not import the spine.
+
+<https://hiltonroscoe.com/ns/gufo/linking#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "RFC 8288 Event-B coverage"@en ;
+    rdfs:comment "One row per behavioral sentence. The reasoned modules do not import this vocabulary. Ontology wording stays CC BY 4.0."@en .
+
+linking:EventB-RelRepeat-ParameterName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RelRepeatCtx.buc" ;
+    ebcov:rodinElement "ParameterName" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration rel. Machine state. carrier: none. The parameter name is not a gUFO class and not a second enumeration of an OWL one. Clause 3.3 says a parser ignores a rel parameter after the first one in a link-value. Tokens inside one rel value establish further links and are not this skip."@en ;
+    rdfs:label "rel parameter name"@en .
+
+linking:EventB-RelRepeat-Position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RelRepeatCtx.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration first later. Machine state. carrier: none. first and later are not OWL individuals."@en ;
+    rdfs:label "rel position"@en .
+
+linking:EventB-RelRepeat-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "RelRepeatCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending skipped. Machine state. carrier: none. pending and skipped are not a gUFO class."@en ;
+    rdfs:label "rel skip phase"@en .
+
+linking:EventB-RelRepeat-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "RelRepeat.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=rel" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=rel and phase=skipped. Clause 3.3 says a parser ignores a rel parameter after the first one in a link-value. Tokens inside one rel value establish further links and are not this skip. The spine declares no parser event, and this machine does not add one. The attribute class stays in the ontology. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated rel"@en .
+
+linking:EventB-RelRepeat-ignore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RelRepeat_flag.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=rel" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "ignored ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=rel and phase=skipped. The concrete skip refines the abstract skip and raises the flag. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated rel, flag"@en .
+
+linking:EventB-RelRepeat-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RelRepeat_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=rel and phase=skipped. phase = skipped exactly when ignored is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "rel skip gluing invariant"@en .
+
+linking:EventB-MediaRepeat-ParameterName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MediaRepeatCtx.buc" ;
+    ebcov:rodinElement "ParameterName" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration media. Machine state. carrier: none. The parameter name is not a gUFO class and not a second enumeration of an OWL one. Clause 3.4.1 says a parser ignores a media parameter after the first one in a link-value."@en ;
+    rdfs:label "media parameter name"@en .
+
+linking:EventB-MediaRepeat-Position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MediaRepeatCtx.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration first later. Machine state. carrier: none. first and later are not OWL individuals."@en ;
+    rdfs:label "media position"@en .
+
+linking:EventB-MediaRepeat-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "MediaRepeatCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending skipped. Machine state. carrier: none. pending and skipped are not a gUFO class."@en ;
+    rdfs:label "media skip phase"@en .
+
+linking:EventB-MediaRepeat-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "MediaRepeat.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=media" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=media and phase=skipped. Clause 3.4.1 says a parser ignores a media parameter after the first one in a link-value. The spine declares no parser event, and this machine does not add one. The attribute class stays in the ontology. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated media"@en .
+
+linking:EventB-MediaRepeat-ignore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MediaRepeat_flag.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=media" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "ignored ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=media and phase=skipped. The concrete skip refines the abstract skip and raises the flag. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated media, flag"@en .
+
+linking:EventB-MediaRepeat-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MediaRepeat_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=media and phase=skipped. phase = skipped exactly when ignored is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "media skip gluing invariant"@en .
+
+linking:EventB-TitleRepeat-ParameterName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TitleRepeatCtx.buc" ;
+    ebcov:rodinElement "ParameterName" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration title. Machine state. carrier: none. The parameter name is not a gUFO class and not a second enumeration of an OWL one. Clause 3.4.1 says a parser ignores a title parameter after the first one in a link."@en ;
+    rdfs:label "title parameter name"@en .
+
+linking:EventB-TitleRepeat-Position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TitleRepeatCtx.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration first later. Machine state. carrier: none. first and later are not OWL individuals."@en ;
+    rdfs:label "title position"@en .
+
+linking:EventB-TitleRepeat-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TitleRepeatCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending skipped. Machine state. carrier: none. pending and skipped are not a gUFO class."@en ;
+    rdfs:label "title skip phase"@en .
+
+linking:EventB-TitleRepeat-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TitleRepeat.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=title" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=title and phase=skipped. Clause 3.4.1 says a parser ignores a title parameter after the first one in a link. The spine declares no parser event, and this machine does not add one. The attribute class stays in the ontology. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated title"@en .
+
+linking:EventB-TitleRepeat-ignore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TitleRepeat_flag.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=title" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "ignored ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=title and phase=skipped. The concrete skip refines the abstract skip and raises the flag. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated title, flag"@en .
+
+linking:EventB-TitleRepeat-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TitleRepeat_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=title and phase=skipped. phase = skipped exactly when ignored is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "title skip gluing invariant"@en .
+
+linking:EventB-TitleStarRepeat-ParameterName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TitleStarRepeatCtx.buc" ;
+    ebcov:rodinElement "ParameterName" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration title*. Machine state. carrier: none. The parameter name is not a gUFO class and not a second enumeration of an OWL one. Clause 3.4.1 says a parser ignores a title* parameter after the first one in a link-value."@en ;
+    rdfs:label "title* parameter name"@en .
+
+linking:EventB-TitleStarRepeat-Position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TitleStarRepeatCtx.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration first later. Machine state. carrier: none. first and later are not OWL individuals."@en ;
+    rdfs:label "title* position"@en .
+
+linking:EventB-TitleStarRepeat-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TitleStarRepeatCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending skipped. Machine state. carrier: none. pending and skipped are not a gUFO class."@en ;
+    rdfs:label "title* skip phase"@en .
+
+linking:EventB-TitleStarRepeat-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TitleStarRepeat.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=titleStar" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=titleStar and phase=skipped. Clause 3.4.1 says a parser ignores a title* parameter after the first one in a link-value. The spine declares no parser event, and this machine does not add one. The attribute class stays in the ontology. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated title*"@en .
+
+linking:EventB-TitleStarRepeat-ignore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TitleStarRepeat_flag.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=titleStar" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "ignored ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=titleStar and phase=skipped. The concrete skip refines the abstract skip and raises the flag. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated title*, flag"@en .
+
+linking:EventB-TitleStarRepeat-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TitleStarRepeat_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=titleStar and phase=skipped. phase = skipped exactly when ignored is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "title* skip gluing invariant"@en .
+
+linking:EventB-TypeRepeat-ParameterName a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TypeRepeatCtx.buc" ;
+    ebcov:rodinElement "ParameterName" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration type. Machine state. carrier: none. The parameter name is not a gUFO class and not a second enumeration of an OWL one. Clause 3.4.1 says a parser ignores a type parameter after the first one in a link-value."@en ;
+    rdfs:label "type parameter name"@en .
+
+linking:EventB-TypeRepeat-Position a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TypeRepeatCtx.buc" ;
+    ebcov:rodinElement "Position" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration first later. Machine state. carrier: none. first and later are not OWL individuals."@en ;
+    rdfs:label "type position"@en .
+
+linking:EventB-TypeRepeat-Phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "TypeRepeatCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Classification; claim: enumeration pending skipped. Machine state. carrier: none. pending and skipped are not a gUFO class."@en ;
+    rdfs:label "type skip phase"@en .
+
+linking:EventB-TypeRepeat-ignore a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "machine" ;
+    ebcov:rodinComponent "TypeRepeat.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=type" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=type and phase=skipped. Clause 3.4.1 says a parser ignores a type parameter after the first one in a link-value. The spine declares no parser event, and this machine does not add one. The attribute class stays in the ontology. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated type"@en .
+
+linking:EventB-TypeRepeat-ignore-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TypeRepeat_flag.bum" ;
+    ebcov:rodinElement "ignore" ;
+    ebcov:refines "ignore" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "pos∈Position" ;
+    ebcov:guard "pos=later" ;
+    ebcov:guard "name∈ParameterName" ;
+    ebcov:guard "name=type" ;
+    ebcov:action "phase ≔ skipped" ;
+    ebcov:action "ignored ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=type and phase=skipped. The concrete skip refines the abstract skip and raises the flag. A first occurrence does not pass the guard."@en ;
+    rdfs:label "ignore a repeated type, flag"@en .
+
+linking:EventB-TypeRepeat-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "TypeRepeat_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: pos=later and name=type and phase=skipped. phase = skipped exactly when ignored is TRUE. phase is retained, so the equality is a gluing invariant. The flag is not a class."@en ;
+    rdfs:label "type skip gluing invariant"@en .
+
+linking:EventB-Reading-intro a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The addressed term is an individual only in foundational-abox.ttl, which the procedure skips, and it is not declared in an imported ontology, so clause 1 has no closure document. The introduction names the model and cites HTML and Atom. It adds no after-state."@en ;
+    rdfs:label "1 introduction"@en .
+
+linking:EventB-Reading-notation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 1.1, so there is no closure document. The requirement words are BCP 14. The included ABNF rules stay with their documents. No after-state."@en ;
+    rdfs:label "1.1 notation"@en .
+
+linking:EventB-Reading-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 1.2, so there is no closure document. Conformance and error handling are the rules RFC 7230 section 2.5 states. No ontology of that edition is imported. This clause names no after-state of a link."@en ;
+    rdfs:label "1.2 conformance"@en .
+
+linking:EventB-Reading-link-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#Link> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#Link; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/linking#contextResource https://hiltonroscoe.com/ns/gufo/linking#targetResource https://hiltonroscoe.com/ns/gufo/linking#hasContextIri https://hiltonroscoe.com/ns/gufo/linking#hasTargetIri https://hiltonroscoe.com/ns/gufo/linking#hasRelationType. A link has one context resource, one target resource, one context IRI, one target IRI, and one relation type. A field that yields no context does not form a link. Those cardinalities stay in the spine."@en ;
+    rdfs:label "2 link cardinality"@en .
+
+linking:EventB-Reading-link-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#Link> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#Link; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/linking#WebResource https://hiltonroscoe.com/ns/gufo/iri#IRI https://hiltonroscoe.com/ns/gufo/linking#LinkRelationType. The link, the resource, the IRI, and the relation type are present together and stay disjoint. The spine keeps that disjointness."@en ;
+    rdfs:label "2 link disjointness"@en .
+
+linking:EventB-Reading-link-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#Link> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#Link; class: Shape; claim: order of links is not significant. Links between the same resources are present together. The edition assigns them no order. The shape is not a phase."@en ;
+    rdfs:label "2 link order"@en .
+
+linking:EventB-Reading-relation-kind a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#LinkRelationType> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#LinkRelationType; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/linking#RegisteredRelationType https://hiltonroscoe.com/ns/gufo/linking#ExtensionRelationType. A relation type is one of those two kinds. It does not take its meaning from another relation type on the same context. That classification stays in the spine."@en ;
+    rdfs:label "2.1 relation kinds"@en .
+
+linking:EventB-Reading-alternate-stylesheet a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/html#. The exception for alternate together with stylesheet is a meaning HTML gives those two registered types. The spine does not import https://hiltonroscoe.com/ns/gufo/html#. The sentence stays recorded."@en ;
+    rdfs:label "2.1 HTML alternate and stylesheet"@en .
+
+linking:EventB-Reading-registered a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#RegisteredRelationType> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#RegisteredRelationType; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/uri#URI. A registered relation type is a token, compared character by character without regard to case. Prefixing the token with a base URI yields a different string and is not this type. The type does not constrain media types. The comparison is an identity criterion, not a phase. The spine keeps the class and the disjointness."@en ;
+    rdfs:label "2.1.1 registered type"@en .
+
+linking:EventB-Reading-registration a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1.1" ;
+    ebcov:clauseNumber "4.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#RelationRegistration> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#RelationRegistration; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/linking#referencesSpecification. A registration cites at least one normative publication. The expert-review fields are that entry. The spine keeps the cardinality. Clause 4.2 points at the same entry."@en ;
+    rdfs:label "2.1.1.1 registration"@en .
+
+linking:EventB-Reading-expert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.1.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The expert approves a request or refuses it. The edition gives both outcomes and does not choose one for a given request. Approval then tells IANA to process the entry. That choice has no single after-state."@en ;
+    rdfs:label "2.1.1.2 expert review"@en .
+
+linking:EventB-Reading-extension a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.2" ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#ExtensionRelationType> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#ExtensionRelationType; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/uri#URI. An extension relation type is an absolute URI. In a Link header it is quoted when it contains a delimiter. Comparison is character by character without regard to case, which is an identity criterion and not a phase. Clients are not required to dereference the URI. The spine keeps the subclass and the disjointness from a registered token."@en ;
+    rdfs:label "2.1.2 extension type"@en .
+
+linking:EventB-Reading-extension-access a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.1.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#ExtensionRelationType> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#ExtensionRelationType; class: Undetermined; claim: unresolved. Clients should not automatically dereference the URI, the URI should be under the definer's control, and an all-lowercase spelling is recommended. The edition does not require one of those outcomes."@en ;
+    rdfs:label "2.1.2 recommendations"@en .
+
+linking:EventB-Reading-attributes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:clauseNumber "3.4" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#TargetAttribute> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#TargetAttribute; class: Classification; claim: inherence https://hiltonroscoe.com/ns/gufo/linking#Link. A target attribute is a key and value that inheres in the link. Names are compared without regard to case. That comparison is an identity criterion, not a phase. Serialisations should coordinate names. The spine keeps the class. Clause 3.4 serialises the same attributes as header parameters."@en ;
+    rdfs:label "2.2 target attributes"@en .
+
+linking:EventB-Reading-attribute-coordinate a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#TargetAttribute> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#TargetAttribute; class: Undetermined; claim: unresolved. Serialisations should coordinate attribute names and may keep their own registries. The edition does not choose one registry or one name."@en ;
+    rdfs:label "2.2 name coordination"@en .
+
+linking:EventB-Reading-grammar a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:clauseNumber "4.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#LinkHeaderSyntax> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#LinkHeaderSyntax; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The Link header value is one formal language. A parameter value in token form and the same value in quoted-string form are the same parameter. The productions are parts of that one rule-set and are present together. The shape is not a phase. Clause 4.1 registers that field and adds no after-state."@en ;
+    rdfs:label "3 header grammar"@en .
+
+linking:EventB-Reading-grammar-shape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#LinkHeaderSyntax> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#LinkHeaderSyntax; class: Shape; claim: order link-value then link-param. The target and the parameters of one field value are present together. The shape is not a phase."@en ;
+    rdfs:label "3 parameter order"@en .
+
+linking:EventB-Reading-resolve a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.1" ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/iri#IRI> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/iri#IRI; class: Transition; claim: a relative reference becomes the result of RFC 3986 section 5, and a base IRI in the message content is not applied. Clauses 3.1 and 3.2 name that resolution for the target and for a relative anchor. The algorithm writes an output buffer from an input buffer. The checker reports not Event-B text at '∖' for output ≔ (output ∖ {dot}) ∪ {segment}. It is not rewritten as a flag that resolution finished. gufo-rfc3986-uri on main has no machine for section 5, and this development does not restate that reading."@en ;
+    rdfs:label "3.1 and 3.2 resolution"@en .
+
+linking:EventB-Reading-anchor-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#Link> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#Link; class: Transition; claim: a link is processed only after its anchor has been resolved. The enabling condition is the resolution recorded as linking:EventB-Reading-resolve. The checker rejects that formula, so the guard is not rewritten as a flag that the anchor was applied."@en ;
+    rdfs:label "3.2 process after anchor"@en .
+
+linking:EventB-Reading-anonymous a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#Link> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#Link; class: Undetermined; claim: unresolved. Whether a context is anonymous depends on an HTTP status code and response headers. The edition does not choose one status. RFC 7231 is not imported. A link that has no context is the cardinality already in linking:EventB-Reading-link-cardinality."@en ;
+    rdfs:label "3.2 anonymous context"@en .
+
+linking:EventB-Reading-several-links a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#Link> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#Link; class: Classification; claim: cardinality one rel parameter establishes one link per relation token. Several tokens in one rel value are several links that share the context, the target, and the target attributes. That cardinality stays in the spine. It is not the skip of a repeated rel parameter."@en ;
+    rdfs:label "3.3 several relation tokens"@en .
+
+linking:EventB-Reading-rev a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.3" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#RevParameter> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#RevParameter; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/linking#LinkRelationType. The rev parameter is deprecated and does not set the relation type. The spine keeps that disjointness."@en ;
+    rdfs:label "3.3 rev parameter"@en .
+
+linking:EventB-Reading-hreflang a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#HreflangAttribute> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#HreflangAttribute; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/linking#hasLanguageTag. The value is https://hiltonroscoe.com/ns/gufo/bcp47#LanguageTag. The attribute is not the tag. hreflang may occur more than once, so a later hreflang is not ignored. The BCP 47 wildcard-ignore machine is not restated. The spine keeps the attribute and the range."@en ;
+    rdfs:label "3.4.1 hreflang"@en .
+
+linking:EventB-Reading-media-quote a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#MediaAttribute> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#MediaAttribute; class: Classification; claim: cardinality at most one. A media value that contains a semicolon or a comma is quoted. That quoting is part of the grammar. The at-most-one cardinality stays in the spine. The skip of a later media parameter is linking:EventB-MediaRepeat-ignore."@en ;
+    rdfs:label "3.4.1 media cardinality"@en .
+
+linking:EventB-Reading-title-prefer a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#TitleAttribute> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#TitleAttribute; class: Undetermined; claim: unresolved. When title and title* are both present, applications should use the title* value and are not required to. The edition does not choose one after-state. The skip of a repeated title parameter is linking:EventB-TitleRepeat-ignore, and the skip of a repeated title* parameter is linking:EventB-TitleStarRepeat-ignore."@en ;
+    rdfs:label "3.4.1 title preference"@en .
+
+linking:EventB-Reading-type-hint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.1" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#TypeAttribute> ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#TypeAttribute; class: Classification; claim: cardinality at most one. The type value is a hint and is not a media type. The cardinality stays in the spine. The skip of a later type parameter is linking:EventB-TypeRepeat-ignore."@en ;
+    rdfs:label "3.4.1 type hint"@en .
+
+linking:EventB-Reading-extension-attribute a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.4.2" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/linking#ExtensionTargetAttribute> ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/linking#ExtensionTargetAttribute; class: Undetermined; claim: unresolved. When a starred name and its unstarred pair are both present, applications should treat them as one attribute and should use the starred value after RFC 8187 decoding, and they may fall back to the other value. The edition gives both outcomes and does not choose. RFC 8187 has no ontology to import. The pairing is not rewritten as a flag."@en ;
+    rdfs:label "3.4.2 starred attribute"@en .
+
+linking:EventB-Reading-examples a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3.5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The addressed term is an individual only in foundational-abox.ttl, which the procedure skips. The examples illustrate clauses 3.1 through 3.4 and add no enabling condition and no after-state."@en ;
+    rdfs:label "3.5 examples"@en .
+
+linking:EventB-Reading-removed-registry a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4.3" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 4.3, so there is no closure document. The section records that IANA removed an unused registry. It adds no after-state."@en ;
+    rdfs:label "4.3 removed registry"@en .
+
+linking:EventB-Reading-security a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 5, so there is no closure document. The warnings name TLS, IRI security, URI security, and HTTP header security. They fix no single processor after-state."@en ;
+    rdfs:label "5 security"@en .
+
+linking:EventB-Reading-i18n a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries clause 6, so there is no closure document. The spine is not selected in order to name an IRI. Converting an IRI to a URI is the character correspondence RFC 3987 section 3.1 defines. gufo-rfc3987-iri on main has no machine for that mapping, and this development does not restate it."@en ;
+    rdfs:label "6 internationalisation"@en .
+
+linking:EventB-Reading-references a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7.1" ;
+    ebcov:clauseNumber "7.2" ;
+    ebcov:clauseNumber "A" ;
+    ebcov:clauseNumber "C" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The addressed terms are citation individuals only in foundational-abox.ttl, which the procedure skips. Naming a document does not import its classes. Appendix C lists changes and adds no after-state."@en ;
+    rdfs:label "7 and C citations"@en .
+
+linking:EventB-Reading-html-note a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/html#. The addressed term is a citation individual only in the A-box, so clause A.1 has no closure document. The note maps an HTML link element onto this model and says unregistered short names have a local scope. https://hiltonroscoe.com/ns/gufo/html# is not imported. The note is informative and is not restated."@en ;
+    rdfs:label "A.1 HTML note"@en .
+
+linking:EventB-Reading-atom-note a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "A.2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported. The addressed term is a citation individual only in the A-box, so clause A.2 has no closure document. Atom compares relation types with regard to case and uses a prefix that belongs to that serialisation. No ontology of RFC 4287 is imported. A suggested lowercase conversion is not a machine of this closure."@en ;
+    rdfs:label "A.2 Atom note"@en .
+
+linking:EventB-Reading-algorithms a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "B" ;
+    ebcov:clauseNumber "B.1" ;
+    ebcov:clauseNumber "B.2" ;
+    ebcov:clauseNumber "B.3" ;
+    ebcov:clauseNumber "B.4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. No class carries these clauses, so there is no closure document. The appendix says its algorithms are advisory and that the body wins on disagreement. The edition does not require those walks. The normative skip of a repeated parameter is the machine for that parameter. The walks are not rewritten as a flag that a field was parsed."@en ;
+    rdfs:label "B advisory parsers"@en .

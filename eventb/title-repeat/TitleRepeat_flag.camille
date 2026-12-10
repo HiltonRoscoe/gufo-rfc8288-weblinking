@@ -1,0 +1,37 @@
+machine TitleRepeat_flag /* Superposition. phase is retained. ignored is new. The gluing invariant is phase = skipped exactly when ignored is TRUE. A first occurrence does not enable ignore. */
+
+refines TitleRepeat
+
+sees TitleRepeatCtx
+
+variables
+  phase /* Retained from TitleRepeat. */
+  ignored /* A repeated parameter was ignored. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_ignored ignored∈BOOL
+  @glue phase=skipped⇔ignored=TRUE /* Gluing invariant. The flag is the concrete view of the skip. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_ignored ignored ≔ FALSE
+  end
+
+  event ignore /* Same guard as the abstract skip. Sets the flag. */
+  refines ignore
+  any pos name
+  where
+  @grd_phase phase=pending
+  @grd_pos pos∈Position
+  @grd_later pos=later
+  @grd_name name∈ParameterName
+  @grd_param name=title
+  then
+  @act_phase phase ≔ skipped
+  @act_flag ignored ≔ TRUE
+  end
+
+end

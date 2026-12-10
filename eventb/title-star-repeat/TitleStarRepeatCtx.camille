@@ -1,0 +1,20 @@
+context TitleStarRepeatCtx /* Machine state for clause 3.4.1. Position and Phase are not gUFO classes. The parameter name title* is not an OWL individual. */
+
+sets
+  ParameterName /* The repeated parameter this development ignores. Not a target-attribute class. */
+  Position /* first or later. Not an OWL class. */
+  Phase /* pending or skipped. Not an OWL class. */
+
+constants
+  titleStar
+  first
+  later
+  pending
+  skipped
+
+axioms
+  @name titleStar∈ParameterName /* The edition's parameter name title*. */
+  @positions partition(Position,{first},{later}) /* The two positions are distinct and exhaust Position. */
+  @phases partition(Phase,{pending},{skipped}) /* The two phases are distinct and exhaust Phase. */
+
+end

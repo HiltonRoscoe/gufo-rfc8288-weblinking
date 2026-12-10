@@ -1,0 +1,29 @@
+machine TitleRepeat /* Clause 3.4.1 says a parser ignores a title parameter after the first one in a link. There is no event class for the parser, and this machine does not add one. */
+
+sees TitleRepeatCtx
+
+variables
+  phase /* Whether a repeated parameter has been ignored. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event ignore /* Ignore a parameter that is not the first of this name. */
+  any pos name
+  where
+  @grd_phase phase=pending
+  @grd_pos pos∈Position
+  @grd_later pos=later
+  @grd_name name∈ParameterName
+  @grd_param name=title
+  then
+  @act_phase phase ≔ skipped
+  end
+
+end
