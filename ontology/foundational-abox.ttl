@@ -1,0 +1,147 @@
+@prefix linking: <https://hiltonroscoe.com/ns/gufo/linking#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix bcp47: <https://hiltonroscoe.com/ns/gufo/bcp47#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/linking#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/linking#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-RFC 8288 spine examples"@en ;
+    rdfs:comment """
+        Phase 1 A-box. One link, the grammar this publication defines,
+        and the cited publications. Citation individuals are
+        markup:ReferencedPublication. This module does not import a cited
+        ontology. RFC 3986 and RFC 3987 are imported by the spine, so they
+        are not citation individuals. The language-tag value is a
+        bcp47:LanguageTag.
+    """@en .
+
+linking:rfc8288 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 8288"@en ;
+    rdfs:comment "Web Linking, October 2017. The host publication. The modeled edition is this same document."@en ;
+    markup:defines linking:linkHeaderGrammar .
+
+linking:linkHeaderGrammar a linking:LinkHeaderSyntax ;
+    rdfs:label "Link header grammar"@en ;
+    rdfs:comment "The one rule-set RFC 8288 defines for the Link header field value. An abstract individual of that syntax, and therefore a formal language."@en .
+
+linking:sampleContextResource a linking:WebResource ;
+    linking:identifiedBy linking:sampleContextIri ;
+    owl:differentFrom linking:sampleTargetResource ;
+    rdfs:label "sample context resource"@en ;
+    rdfs:comment "The context resource of the sample link."@en .
+
+linking:sampleTargetResource a linking:WebResource ;
+    linking:identifiedBy linking:sampleTargetIri ;
+    rdfs:label "sample target resource"@en ;
+    rdfs:comment "The target resource of the sample link. A different resource from the context."@en .
+
+linking:sampleContextIri a iri:IRI ;
+    owl:differentFrom linking:sampleTargetIri ;
+    rdfs:label "sample context IRI"@en ;
+    rdfs:comment "The IRI that identifies the sample context. The class of the identifier is iri:IRI."@en .
+
+linking:sampleTargetIri a iri:IRI ;
+    rdfs:label "sample target IRI"@en ;
+    rdfs:comment "The IRI that identifies the sample target."@en .
+
+linking:sampleRegistered a linking:RegisteredRelationType ;
+    owl:differentFrom linking:sampleExtension ;
+    rdfs:label "previous"@en ;
+    rdfs:comment "A sample registered relation type. A token, not an absolute URI."@en .
+
+linking:sampleExtension a linking:ExtensionRelationType ;
+    rdfs:label "sample extension relation type"@en ;
+    rdfs:comment "A sample extension relation type. An absolute URI, and therefore an IRI inside the URI repertoire."@en .
+
+linking:sampleLanguageTag a bcp47:LanguageTag ;
+    rdfs:label "sample language tag"@en ;
+    rdfs:comment "A well-formed language tag used as the value of the sample hreflang attribute. The attribute is not this tag."@en .
+
+linking:sampleHreflang a linking:HreflangAttribute ;
+    gufo:inheresIn linking:sampleLink ;
+    linking:hasLanguageTag linking:sampleLanguageTag ;
+    rdfs:label "sample hreflang"@en ;
+    rdfs:comment "One hreflang attribute of the sample link. It inheres in the link."@en .
+
+linking:sampleLink a linking:Link ;
+    linking:contextResource linking:sampleContextResource ;
+    linking:targetResource linking:sampleTargetResource ;
+    linking:hasContextIri linking:sampleContextIri ;
+    linking:hasTargetIri linking:sampleTargetIri ;
+    linking:hasRelationType linking:sampleRegistered ;
+    linking:hasTargetAttribute linking:sampleHreflang ;
+    rdfs:label "sample link"@en ;
+    rdfs:comment "One link from the sample context to the sample target, with one registered relation type and one hreflang attribute."@en .
+
+linking:sampleRegistration a linking:RelationRegistration ;
+    linking:referencesSpecification linking:rfc8288 ;
+    rdfs:label "sample relation registration"@en ;
+    rdfs:comment "A registration entry that cites the host publication."@en .
+
+linking:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "Cited edition: BCP 14, March 1997. No ontology of that edition is imported."@en .
+
+linking:rfc8174 a markup:ReferencedPublication ;
+    rdfs:label "RFC 8174"@en ;
+    rdfs:comment "Cited edition: BCP 14, May 2017. No ontology of that edition is imported."@en .
+
+linking:rfc3864 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3864"@en ;
+    rdfs:comment "Cited edition: BCP 90, September 2004. No ontology of that edition is imported."@en .
+
+linking:rfc5234 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5234"@en ;
+    rdfs:comment "Cited edition: ABNF, January 2008. The Link header grammar is this specification's formal language. Citation only. Not an import of https://hiltonroscoe.com/ns/gufo/abnf#."@en .
+
+linking:rfc6838 a markup:ReferencedPublication ;
+    rdfs:label "RFC 6838"@en ;
+    rdfs:comment "Cited edition: BCP 13, January 2013. No ontology of that edition is imported. Not a media-type class in this namespace."@en .
+
+linking:rfc7230 a markup:ReferencedPublication ;
+    rdfs:label "RFC 7230"@en ;
+    rdfs:comment "Cited edition: HTTP/1.1 Message Syntax and Routing, June 2014. No ontology of that edition is imported."@en .
+
+linking:rfc7231 a markup:ReferencedPublication ;
+    rdfs:label "RFC 7231"@en ;
+    rdfs:comment "Cited edition: HTTP/1.1 Semantics and Content, June 2014. No ontology of that edition is imported."@en .
+
+linking:rfc8126 a markup:ReferencedPublication ;
+    rdfs:label "RFC 8126"@en ;
+    rdfs:comment "Cited edition: BCP 26, June 2017. The Specification Required policy is cited. No ontology of that edition is imported."@en .
+
+linking:rfc8187 a markup:ReferencedPublication ;
+    rdfs:label "RFC 8187"@en ;
+    rdfs:comment "Cited edition: September 2017. The extended parameter encoding used by title-star. No ontology of that edition is imported."@en .
+
+linking:cssMediaQueries a markup:ReferencedPublication ;
+    rdfs:label "CSS Media Queries"@en ;
+    rdfs:comment "Cited edition: W3C Recommendation, 19 June 2012. No ontology of that recommendation is imported. The media attribute is not a media-query class."@en .
+
+linking:html5 a markup:ReferencedPublication ;
+    rdfs:label "HTML5"@en ;
+    rdfs:comment "Cited edition: W3C Recommendation, 28 October 2014. Informative mapping of one serialisation. A web link is not an HTML element. Not an import of https://hiltonroscoe.com/ns/gufo/html#."@en .
+
+linking:rfc4287 a markup:ReferencedPublication ;
+    rdfs:label "RFC 4287"@en ;
+    rdfs:comment "Cited edition: The Atom Syndication Format, December 2005. Informative. Atom extension relation types are not a second relation-type class."@en .
+
+linking:rfc5988 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5988"@en ;
+    rdfs:comment "Obsoleted edition: Web Linking, October 2010. Citation only. Not a second link class, and not amended by markup:amends."@en .
+
+linking:rfc2046 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2046"@en ;
+    rdfs:comment "Informative citation: November 1996. Media-type syntax used by the type hint. Not a media-type class in this namespace."@en .
+
+linking:rfc2818 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2818"@en ;
+    rdfs:comment "Informative citation: HTTP Over TLS, May 2000. Security considerations only."@en .
+
+linking:rfc6265 a markup:ReferencedPublication ;
+    rdfs:label "RFC 6265"@en ;
+    rdfs:comment "Informative citation: HTTP State Management Mechanism, April 2011. Security considerations only."@en .
